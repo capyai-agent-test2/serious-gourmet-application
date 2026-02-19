@@ -1,34 +1,27 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { useMemo, useState } from 'react'
 import './App.css'
 
+const FACTS = [
+  'Cats can rotate their ears 180 degrees.',
+  'Most cats sleep for 13-16 hours a day.',
+  'A cat&apos;s nose print is as unique as a human fingerprint.',
+  'Kittens begin dreaming after 7 days old.',
+]
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [seed, setSeed] = useState(0)
+  const currentFact = useMemo(() => FACTS[seed % FACTS.length], [seed])
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <main className="cat-app">
+      <h1>Cat Fact Generator 📚</h1>
+      <p className="cat-copy">Learn one purr-fect fact at a time.</p>
+      <blockquote>{currentFact}</blockquote>
+      <button type="button" onClick={() => setSeed((value) => value + 1)}>
+        Tell me another fact
+      </button>
+      <p className="cat-status">Fact #{((seed % FACTS.length) + 1).toString()}</p>
+    </main>
   )
 }
 

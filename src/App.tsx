@@ -1,34 +1,45 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { FormEvent, useState } from 'react'
 import './App.css'
 
+const OPTIONS = ['Morning', 'Noon nap', 'Evening']
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [name, setName] = useState('Purrlock')
+  const [selected, setSelected] = useState('Morning')
+  const [message, setMessage] = useState('')
+
+  const saveShift = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    setMessage(`${name || 'The cat'} is scheduled for the ${selected.toLowerCase()} routine.`)
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <main className="cat-app">
+      <h1>Cat Scheduler 😴</h1>
+      <p className="cat-copy">Plan a cozy routine and print a tiny schedule.</p>
+      <form onSubmit={saveShift} className="cat-form">
+        <label>
+          Cat name
+          <input value={name} onChange={(event) => setName(event.target.value)} required />
+        </label>
+        <fieldset>
+          <legend>Preferred time</legend>
+          {OPTIONS.map((slot) => (
+            <label key={slot}>
+              <input
+                type="radio"
+                name="shift"
+                checked={selected === slot}
+                onChange={() => setSelected(slot)}
+              />
+              {slot}
+            </label>
+          ))}
+        </fieldset>
+        <button type="submit">Save cozy shift</button>
+      </form>
+      {message ? <p className="cat-status">{message}</p> : null}
+    </main>
   )
 }
 

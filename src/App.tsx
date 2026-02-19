@@ -1,34 +1,42 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
 
+const catStories = [
+  {
+    title: 'The brave window watcher',
+    text: 'A cat once guarded the afternoon sun for an entire hour.',
+  },
+  {
+    title: 'The midnight patrol',
+    text: 'Every night at 2:00 AM, a single patrol check of all rooms occurs.',
+  },
+  {
+    title: 'The purr ritual',
+    text: 'Three slow stretches, two yawns, one gentle nap.',
+  },
+]
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [selected, setSelected] = useState(0)
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <main className="cat-app">
+      <h1>Cat Logbook 📘</h1>
+      <p className="cat-copy">Review daily feline events. Choose one card to pin.</p>
+      <ol className="cat-list">
+        {catStories.map((story, index) => (
+          <li key={story.title}>
+            <button type="button" onClick={() => setSelected(index)}>
+              {story.title}
+            </button>
+          </li>
+        ))}
+      </ol>
+      <article className="cat-story">
+        <h2>{catStories[selected].title}</h2>
+        <p>{catStories[selected].text}</p>
+      </article>
+    </main>
   )
 }
 

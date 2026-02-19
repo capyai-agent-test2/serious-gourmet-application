@@ -1,34 +1,43 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
 
+const CAT_TOYS = ['feather wand', 'laser pointer', 'cardboard tunnel', 'catnip']
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [favorites, setFavorites] = useState<string[]>(['feather wand'])
+
+  const toggle = (toy: string) => {
+    setFavorites((current) =>
+      current.includes(toy) ? current.filter((item) => item !== toy) : [...current, toy],
+    )
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <main className="cat-app">
+      <h1>Feline Wishlist 🧶</h1>
+      <p className="cat-copy">Pick today&apos;s treats and toys for the house cat.</p>
+      <ul className="cat-list">
+        {CAT_TOYS.map((toy) => (
+          <li key={toy}>
+            <label>
+              <input
+                type="checkbox"
+                checked={favorites.includes(toy)}
+                onChange={() => toggle(toy)}
+              />
+              {toy}
+            </label>
+          </li>
+        ))}
+      </ul>
+      <p className="cat-status">Selected: {favorites.join(', ') || 'none yet'}</p>
+      <button
+        type="button"
+        onClick={() => setFavorites(['feather wand'])}
+      >
+        Reset for a peaceful night
+      </button>
+    </main>
   )
 }
 
